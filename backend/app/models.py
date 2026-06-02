@@ -30,7 +30,7 @@ class KnowledgePair(Base):
 
     # El índice GIN con pg_trgm se puede agregar más adelante vía migración/Alembic
     # si se quiere buscar directamente en PostgreSQL. Por ahora todo el lookup
-    # es en memoria (services/engine.py) así que el B-tree de topic_id es suficiente.
+    # es en memoria (services/embedding_engine.py) así que el B-tree de topic_id es suficiente.
     __table_args__ = (
         Index("idx_knowledge_topic", "topic_id"),
     )

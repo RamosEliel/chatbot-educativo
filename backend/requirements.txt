@@ -4,5 +4,7 @@ sqlalchemy[asyncio]==2.0.31
 asyncpg==0.29.0
 alembic==1.13.2
 pydantic-settings==2.3.4
-httpx==0.27.0
 python-multipart==0.0.9
+sentence-transformers==3.0.1
+numpy==1.26.4
+scikit-learn==1.5.1

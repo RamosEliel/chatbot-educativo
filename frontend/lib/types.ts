@@ -1,6 +1,10 @@
+export interface ChatRequest {
+  pregunta: string;
+}
+
 export interface ChatResponse {
   respuesta: string;
-  tipo: 'exacta' | 'aproximada_difflib' | 'aproximada_tokens' | 'matematica' | 'web' | 'ninguna';
+  tipo: 'embedding' | 'matematica' | 'ninguna';
   similitud: number;
   fuente?: string;
 }
@@ -53,4 +57,12 @@ export interface ChatMessage {
   texto: string;
   meta?: string;
   fuente?: string;
+}
+
+export interface Conversation {
+  id: string;
+  title: string;
+  messages: ChatMessage[];
+  createdAt: number;
+  updatedAt: number;
 }

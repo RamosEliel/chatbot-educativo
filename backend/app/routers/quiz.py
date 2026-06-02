@@ -6,7 +6,6 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from app.database import get_db
 from app.schemas import QuizQuestionResponse, QuizAnswerRequest, QuizResponse
 from app.services.normalize import normalizar
-from app.services.engine import memoria, preguntas
 from app.models import KnowledgePair
 
 router = APIRouter(prefix="/api", tags=["quiz"])

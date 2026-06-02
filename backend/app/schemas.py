@@ -10,7 +10,7 @@ class ChatRequest(BaseModel):
 
 class ChatResponse(BaseModel):
     respuesta: str
-    tipo: Literal["exacta", "aproximada_difflib", "aproximada_tokens", "matematica", "web", "ninguna"]
+    tipo: Literal["embedding", "matematica", "ninguna"]
     similitud: float
     fuente: Optional[str] = None
 

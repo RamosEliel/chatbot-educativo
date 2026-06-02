@@ -1,6 +1,7 @@
 import ast
 import math
 import operator as op
+import re
 
 # Operadores permitidos
 _OPERATORS = {

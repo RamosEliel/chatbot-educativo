@@ -6,7 +6,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from app.database import AsyncSessionLocal
 from app.models import Topic, KnowledgePair
 from app.services.normalize import normalizar
-from app.services.engine import memoria, preguntas, normalizadas, pregunta_a_tema
+from app.services import embedding_engine
 
 DATA_DIR = os.path.join(os.path.dirname(__file__), "..", "..", "data")
 
@@ -64,30 +64,23 @@ async def seed_database_from_files() -> None:
 
 
 async def load_memory_from_db() -> None:
-    """Carga todo el conocimiento de PostgreSQL a memoria."""
-    memoria.clear()
-    preguntas.clear()
-    normalizadas.clear()
-    pregunta_a_tema.clear()
+    """Carga todo el conocimiento de PostgreSQL a memoria del motor de embeddings."""
+    preguntas_list: list[str] = []
+    respuestas_list: list[str] = []
 
     async with AsyncSessionLocal() as session:
         result = await session.execute(
-            select(KnowledgePair, Topic).join(Topic, KnowledgePair.topic_id == Topic.id)
+            select(KnowledgePair).order_by(KnowledgePair.id)
         )
-        rows = result.all()
-        for kp, topic in rows:
-            memoria[kp.question] = kp.answer
-            preguntas.append(kp.question)
-            normalizadas[kp.question] = kp.question_normalized
-            pregunta_a_tema[kp.question] = f"{topic.slug}.txt"
+        rows = result.scalars().all()
+        for kp in rows:
+            preguntas_list.append(kp.question)
+            respuestas_list.append(kp.answer)
 
-    print(f"[memory] Loaded {len(preguntas)} knowledge pairs into memory.")
+    embedding_engine.load_knowledge(preguntas_list, respuestas_list)
+    print(f"[memory] Loaded {len(preguntas_list)} knowledge pairs into embedding engine.")
 
 
 async def add_knowledge_to_memory(question: str, answer: str, tema_slug: str) -> None:
-    """Agrega un par de conocimiento en caliente a la memoria."""
-    memoria[question] = answer
-    if question not in preguntas:
-        preguntas.append(question)
-    normalizadas[question] = normalizar(question)
-    pregunta_a_tema[question] = f"{tema_slug}.txt"
+    """Agrega un par de conocimiento en caliente al motor de embeddings."""
+    embedding_engine.add_knowledge(question, answer)

@@ -1,11 +1,9 @@
-from fastapi import APIRouter, Depends, HTTPException
+from fastapi import APIRouter, Depends
 from sqlalchemy.ext.asyncio import AsyncSession
 from app.database import get_db
 from app.schemas import ChatRequest, ChatResponse
 from app.services.math_engine import resolver_matematica
-from app.services.engine import buscar_respuesta
-from app.services.web_search import buscar_web
-from app.services.data_loader import load_memory_from_db
+from app.services.embedding_engine import buscar_respuesta
 from app.models import QueryLog
 
 router = APIRouter(prefix="/api", tags=["chat"])
@@ -25,7 +23,7 @@ async def post_chat(
         await db.commit()
         return ChatResponse(respuesta=math_result, tipo="matematica", similitud=1.0)
 
-    # Lookup local
+    # Embedding local
     result = buscar_respuesta(pregunta)
     if result:
         db.add(
@@ -40,24 +38,6 @@ async def post_chat(
             respuesta=result.respuesta,
             tipo=result.tipo,  # type: ignore[arg-type]
             similitud=result.similitud,
-        )
-
-    # Búsqueda web externa
-    web_result = await buscar_web(pregunta)
-    if web_result:
-        db.add(
-            QueryLog(
-                question=pregunta,
-                response_type="web",
-                similarity=0.0,
-            )
-        )
-        await db.commit()
-        return ChatResponse(
-            respuesta=web_result["respuesta"],
-            tipo="web",
-            similitud=0.0,
-            fuente=web_result.get("fuente"),
         )
 
     # Ninguna
