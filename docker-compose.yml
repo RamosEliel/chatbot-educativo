@@ -11,7 +11,7 @@ services:
     volumes:
       - pgdata:/var/lib/postgresql/data
     ports:
-      - "5432:5432"
+      - "5433:5432"
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U chatbot -d chatbot"]
       interval: 5s
@@ -44,20 +44,20 @@ services:
       - backend
 
   # Búsqueda web externa con SearXNG (versión fija y estable)
-  searxng:
-    # Fijamos versión para evitar el bug "no such table: properties" de :latest
-    image: searxng/searxng:2024.12.13-c8a8c0c
-    container_name: chatbot_searxng
-    ports:
-      - "8080:8080"
-    environment:
-      SEARXNG_BASE_URL: http://localhost:8080/
-      SEARXNG_SECRET: "chatbot_lookup_secret_change_me"
-    volumes:
-      # Montar SOLO el settings.yml (no la carpeta completa) para evitar
-      # conflictos de permisos con el SQLite cache interno de SearXNG
-      - ./searxng/settings.yml:/usr/local/searxng/searxng/settings.yml:ro
-    restart: unless-stopped
+  # searxng:
+  #   # Fijamos versión para evitar el bug "no such table: properties" de :latest
+  #   image: searxng/searxng:2024.12.13-c8a8c0c
+  #   container_name: chatbot_searxng
+  #   ports:
+  #     - "8080:8080"
+  #   environment:
+  #     SEARXNG_BASE_URL: http://localhost:8080/
+  #     SEARXNG_SECRET: "chatbot_lookup_secret_change_me"
+  #   volumes:
+  #     # Montar SOLO el settings.yml (no la carpeta completa) para evitar
+  #     # conflictos de permisos con el SQLite cache interno de SearXNG
+  #     - ./searxng/settings.yml:/usr/local/searxng/searxng/settings.yml:ro
+  #   restart: unless-stopped
 
 volumes:
   pgdata:
