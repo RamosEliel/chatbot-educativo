@@ -222,7 +222,7 @@ export default function ChatPage() {
                   <Sparkles className="w-8 h-8 text-primary-600" />
                 </div>
                 <h2 className="text-lg font-semibold text-slate-700 mb-1">
-                  Bienvenido al Chatbot Lookup
+                  Bienvenido al Chatbot de Aprendizaje
                 </h2>
                 <p className="text-sm text-slate-500 max-w-sm mx-auto">
                   Escribe una pregunta sobre Python, redes, inteligencia artificial, aritmética o música.

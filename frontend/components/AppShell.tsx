@@ -39,7 +39,7 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
             <div className="w-9 h-9 rounded-lg bg-gradient-to-br from-primary-500 to-secondary-500 flex items-center justify-center">
               <MessageSquare className="w-5 h-5 text-white" />
             </div>
-            <span className="text-lg font-bold text-slate-800">Chatbot Lookup</span>
+            <span className="text-lg font-bold text-slate-800">Chatbot de Aprendizaje</span>
           </Link>
         </div>
 
@@ -72,7 +72,7 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
             <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-primary-500 to-secondary-500 flex items-center justify-center">
               <MessageSquare className="w-4 h-4 text-white" />
             </div>
-            <span className="text-base font-bold text-slate-800">Chatbot Lookup</span>
+            <span className="text-base font-bold text-slate-800">Chatbot de Aprendizaje</span>
           </Link>
           <button
             onClick={() => setMobileOpen(!mobileOpen)}

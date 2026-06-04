@@ -87,7 +87,7 @@ export default function ChatSidebar({
               <div className="w-9 h-9 rounded-lg bg-gradient-to-br from-primary-500 to-secondary-500 flex items-center justify-center">
                 <MessageSquare className="w-5 h-5 text-white" />
               </div>
-              <span className="text-lg font-bold text-slate-800">Chatbot Lookup</span>
+              <span className="text-lg font-bold text-slate-800">Chatbot de Aprendizaje</span>
             </Link>
           </div>
           <button
@@ -228,7 +228,7 @@ export default function ChatSidebar({
                     <div className="w-9 h-9 rounded-lg bg-gradient-to-br from-primary-500 to-secondary-500 flex items-center justify-center">
                       <MessageSquare className="w-5 h-5 text-white" />
                     </div>
-                    <span className="text-lg font-bold text-slate-800">Chatbot Lookup</span>
+                    <span className="text-lg font-bold text-slate-800">Chatbot de Aprendizaje</span>
                   </Link>
                   <button onClick={onClose} className="p-2 rounded-lg hover:bg-slate-100">
                     <X className="w-5 h-5 text-slate-500" />
